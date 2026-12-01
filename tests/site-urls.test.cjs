@@ -26,13 +26,13 @@ test('Article pages resolve shared assets from the articles folder', () => {
         const d = dom.window.document;
         assert.equal(d.querySelector('#menuDrawer [aria-current="page"]').getAttribute('href'), '/articles/');
         assert.match(d.querySelector('.drawer-panel img').getAttribute('src'), /^\.\.\/common\/icon\//);
-        assert.equal(d.querySelectorAll('.article-card').length, 8);
+        assert.equal(d.querySelectorAll('.article-card').length, 9);
     } finally { dom.window.close(); }
 });
 test('Canonical URLs and the sitemap use extensionless URLs', () => {
     const sitemap = fs.readFileSync('u-t-on/sitemap.xml', 'utf8');
     assert.doesNotMatch(sitemap, /\.html</);
-    for (const slug of ['image-diff-rate', 'mosaic-leak', 'video-frame-rate', 'combine-screenshots', 'image-formats', 'roulette-weights', 'images-to-pdf', 'counter-counting']) {
+    for (const slug of ['image-diff-rate', 'mosaic-leak', 'video-frame-rate', 'combine-screenshots', 'image-formats', 'roulette-weights', 'images-to-pdf', 'counter-counting', 'team-split-guide']) {
         const html = fs.readFileSync(`u-t-on/articles/${slug}.html`, 'utf8');
         assert.match(html, new RegExp(`<link rel="canonical" href="https://u-t-on.com/articles/${slug}">`));
         assert.ok(sitemap.includes(`<loc>https://u-t-on.com/articles/${slug}</loc>`));
@@ -89,5 +89,33 @@ test('Counting guide has reciprocal links and working contents anchors', () => {
         }
         for (const a of d.querySelectorAll('.article-toc a')) assert.ok(d.getElementById(a.hash.slice(1)), a.hash);
         assert.equal(d.querySelectorAll('script:not([src])').length, 0);
+    } finally { dom.window.close(); }
+});
+
+
+test('Team split guide is discoverable and uses shared article structure without inline scripts', () => {
+    const href = '/articles/team-split-guide';
+    for (const file of ['articles/index.html', 'tools/team-split.html', 'tools/amidakuji.html', 'articles/roulette-weights.html']) {
+        const dom = new JSDOM(fs.readFileSync('u-t-on/' + file, 'utf8'));
+        try { assert.ok(dom.window.document.querySelector(`main a[href="${href}"]`), file); }
+        finally { dom.window.close(); }
+    }
+    const dom = render('articles/team-split-guide.html', 'https://u-t-on.com' + href);
+    try {
+        const d = dom.window.document;
+        for (const href of ['/tools/team-split', '/tools/amidakuji', '/articles/roulette-weights']) {
+            assert.ok(d.querySelector(`main a[href="${href}"]`), href);
+        }
+        assert.equal(d.querySelector('meta[property="og:type"]').content, 'article');
+        assert.equal(d.querySelector('meta[property="og:url"]').content, 'https://u-t-on.com' + href);
+        assert.ok(d.querySelector('.article-meta a[href="/about"]'));
+        assert.ok(d.querySelector('#common-header .site-header'));
+        assert.ok(d.querySelector('#common-footer nav'));
+        assert.ok(d.querySelector('.article-toc a'));
+        for (const a of d.querySelectorAll('.article-toc a')) assert.ok(d.getElementById(a.hash.slice(1)), a.hash);
+        assert.equal(d.querySelectorAll('script:not([src])').length, 0);
+        for (const element of d.querySelectorAll('*')) {
+            assert.ok([...element.attributes].every(attribute => !/^on/i.test(attribute.name)), element.tagName);
+        }
     } finally { dom.window.close(); }
 });
