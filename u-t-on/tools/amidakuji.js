@@ -2,6 +2,9 @@
     'use strict';
     const $ = id => document.getElementById(id);
     const names = ['あおい', 'けん', 'さき', 'たく', 'なお'];
+    let goalLabels = [];
+    let revision = 0;
+    const query = new URLSearchParams(window.location.search);
     let board, hidden = true, linesHidden = false, busy = false;
     const revealed = new Set();
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -42,11 +45,37 @@
         });
         $('add-name').disabled = names.length >= 20;
     }
+    const goalLabel = i => AmidakujiCore.resolveGoalLabel(goalLabels[i], board.bottoms[i]);
+    const resultText = i => `${names[i].trim() || '参加者' + (i + 1)}：${revealed.has(i) ? goalLabel(AmidakujiCore.trace(board, i).end) : '未確認'}`;
+    function renderBottoms() {
+        $('goals').replaceChildren();
+        board.bottoms.forEach((win, i) => {
+            const node = document.createElement('div');
+            node.className = 'amida-bottom' + (!hidden && win ? ' winner' : '');
+            node.textContent = hidden ? '？' : goalLabel(i);
+            $('goals').append(node);
+        });
+    }
+    function renderGoals() {
+        $('goal-inputs').replaceChildren();
+        goalLabels.forEach((value, i) => {
+            const row = document.createElement('label'); row.className = 'amida-goal-input';
+            const title = document.createElement('span'); title.textContent = `ゴール${i + 1}`;
+            const input = document.createElement('input'); input.type = 'text'; input.value = value;
+            input.placeholder = goalLabel(i);
+            input.setAttribute('aria-label', `ゴール${i + 1}のラベル`);
+            input.addEventListener('input', () => {
+                goalLabels[i] = input.value; revision++; renderBottoms(); results();
+                $('status').textContent = 'ゴールのラベルを更新しました。' + [...revealed].map(resultText).join('、');
+            });
+            row.append(title, input); $('goal-inputs').append(row);
+        });
+    }
     function results() {
         $('results').replaceChildren();
         names.forEach((_, i) => {
             const li = document.createElement('li');
-            li.textContent = `${names[i].trim() || '参加者' + (i + 1)}：${revealed.has(i) ? (AmidakujiCore.trace(board, i).win ? '当たり' : 'はずれ') : '未確認'}`;
+            li.textContent = resultText(i);
             $('results').append(li);
         });
     }
@@ -56,6 +85,7 @@
         $('starts').style.gridTemplateColumns = `repeat(${names.length}, minmax(0, 1fr))`;
         // Match the start columns (including their padding) to the SVG coordinates.
         $('starts').style.paddingLeft = '0'; $('starts').style.paddingRight = '0';
+        $('goals').style.gridTemplateColumns = `repeat(${names.length}, minmax(0, 1fr))`;
         $('starts').replaceChildren();
         names.forEach((_, i) => {
             const button = document.createElement('button'); button.type = 'button'; button.textContent = label(i);
@@ -76,13 +106,15 @@
         defs.append(pattern); drawing.append(defs);
         drawing.append(svg('rect', { x: 0, y: 40, width, height: 424, fill: 'url(#amida-mosaic-pattern)', class: 'amida-mosaic', 'aria-hidden': 'true', 'shape-rendering': 'crispEdges' }));
         setLinesHidden(linesHidden);
-        board.bottoms.forEach((win, i) => drawing.append(svg('text', { x: x(i), y: 518, 'text-anchor': 'middle', class: 'amida-bottom' + (!hidden && win ? ' winner' : '') }, hidden ? '？' : win ? '当たり' : 'はずれ')));
+        renderBottoms();
     }
     function reset() {
         const field = $('win-count'); field.max = names.length - 1;
         const count = Math.max(1, Math.min(names.length - 1, Math.trunc(Number(field.value) || 1)));
         field.value = count;
-        board = AmidakujiCore.generate(names.length, count); revealed.clear(); draw(); results();
+        board = AmidakujiCore.generate(names.length, count); revision++;
+        goalLabels = AmidakujiCore.resizeGoalLabels(goalLabels, names.length);
+        revealed.clear(); draw(); renderGoals(); results();
         $('status').textContent = '新しいあみだくじを作りました。上端の名前を選んでください。';
     }
     function lock(value) {
@@ -93,7 +125,7 @@
             document.querySelectorAll('.amida-name button').forEach(node => { node.disabled = names.length <= 2; });
         }
     }
-    async function run(indices) {
+    async function run(indices, instant = false) {
         if (busy) return;
         setLinesHidden(false);
         lock(true); $('status').textContent = '線をたどっています…';
@@ -103,12 +135,12 @@
                 const path = svg('polyline', { points: AmidakujiCore.trace(board, i).points.map(([column, fraction]) => `${x(column)},${y(fraction)}`).join(' '), class: 'amida-path' });
                 $('board').append(path);
                 const length = path.getTotalLength();
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !path.animate) return Promise.resolve();
+                if (instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !path.animate) return Promise.resolve();
                 return path.animate([{ strokeDasharray: `${length} ${length}`, strokeDashoffset: length }, { strokeDasharray: `${length} ${length}`, strokeDashoffset: 0 }], { duration: 1700, easing: 'linear' }).finished;
             });
             await Promise.all(animations);
             indices.forEach(i => revealed.add(i)); results();
-            $('status').textContent = indices.length === 1 ? `${label(indices[0])}：${AmidakujiCore.trace(board, indices[0]).win ? '当たり' : 'はずれ'}` : `全員の結果を表示しました。当たりは${board.bottoms.filter(Boolean).length}人です。`;
+            $('status').textContent = indices.length === 1 ? `${label(indices[0])}：${goalLabel(AmidakujiCore.trace(board, indices[0]).end)}` : `全員の結果を表示しました。${names.map((_, i) => resultText(i)).join('、')}`;
         } finally { lock(false); }
     }
     $('add-name').addEventListener('click', () => { if (names.length >= 20) return; names.push(''); renderNames(); reset(); $('names').lastElementChild.querySelector('input').focus(); });
@@ -119,10 +151,24 @@
     $('toggle-bottom').addEventListener('click', () => {
         hidden = !hidden; $('toggle-bottom').textContent = hidden ? '当たりを表示' : '当たりを隠す';
         $('toggle-bottom').setAttribute('aria-pressed', String(hidden));
-        $('board').querySelectorAll('.amida-bottom').forEach((node, i) => {
-            node.textContent = hidden ? '？' : board.bottoms[i] ? '当たり' : 'はずれ';
-            node.classList.toggle('winner', !hidden && board.bottoms[i]);
-        });
+        renderBottoms();
     });
+    $('copy-result').addEventListener('click', async () => {
+        const current = revision;
+        try {
+            await navigator.clipboard.writeText(names.map((_, i) => resultText(i)).join('\n'));
+            if (current === revision) $('status').textContent = '結果をコピーしました。';
+        } catch {
+            if (current === revision) $('status').textContent = 'コピーできませんでした。結果の文字を選択してコピーしてください。';
+        }
+    });
+    if (query.has('goals')) goalLabels = query.get('goals').split(',');
+    if (/^\d+$/.test(query.get('wins') || '')) $('win-count').value = query.get('wins');
     renderNames(); reset();
+    if (query.get('reveal') === '1') {
+        hidden = false;
+        $('toggle-bottom').textContent = '当たりを隠す';
+        $('toggle-bottom').setAttribute('aria-pressed', 'false');
+        renderBottoms(); run(names.map((_, i) => i), true);
+    }
 })();
