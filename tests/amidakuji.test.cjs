@@ -25,3 +25,21 @@ test('Shuffle moves winners and invalid counts or starts are rejected', () => {
     assert.throws(() => C.trace(C.generate(2,1),2), RangeError);
     assert.throws(() => C.trace({n:2,rows:[1],bottoms:[true,false]},0), RangeError);
 });
+test('Goal labels normalize plain text and fall back only for blank values', () => {
+    assert.equal(C.normalizeGoalLabel('  掃除当番  '), '掃除当番');
+    for (const value of ['', '  ', null, undefined]) {
+        assert.equal(C.resolveGoalLabel(value, true), '当たり');
+        assert.equal(C.resolveGoalLabel(value, false), 'はずれ');
+    }
+    for (const value of ['掃除当番', '<img src=x onerror=alert(1)>', '<b>当たり</b>']) {
+        assert.equal(C.resolveGoalLabel(value, true), value);
+        assert.equal(C.resolveGoalLabel(value, false), value);
+    }
+});
+test('Resizing goal labels preserves positions, appends blanks and discards removed labels', () => {
+    const labels = ['掃除当番', 'お菓子', 'ハズレ'];
+    assert.deepEqual(C.resizeGoalLabels(labels, 5), [...labels, '', '']);
+    assert.deepEqual(C.resizeGoalLabels(C.resizeGoalLabels(labels, 2), 3), ['掃除当番', 'お菓子', '']);
+    assert.deepEqual(labels, ['掃除当番', 'お菓子', 'ハズレ']);
+    assert.throws(() => C.resizeGoalLabels(labels, 21), RangeError);
+});

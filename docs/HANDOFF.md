@@ -34,15 +34,16 @@
 - `adsense-review.md`（ローカルのみの検討メモ）と `scripts/__pycache__` はコミットしない。
 - 画面確認はヘッドレスChrome: `google-chrome --headless=new --no-sandbox --window-size=820,1100 --virtual-time-budget=3000 --screenshot=out.png <URL>`
 
-## 現在の状態（2026-12-01 更新）
-- 未マージPR: なし。PR #13（チーム分けツール）はオーナーがマージ済みで公開済み。PR #14（チーム分けの使い方記事）もマージ済み。PR #1 は閉じ済み。
-- 次の作業: 2026-12-08 の回で新ツール「順番決め・席替え」に着手（オーナーがプレビュー確認後にマージ）。それ以外の回は記事作業（読み物は新規4本。合計10本めど）。
+## 現在の状態（2026-12-03 更新）
+- 未マージPR: あみだくじのゴール自由記載（[PR #15](https://github.com/umigame0145/u-creative-room/pull/15)、ブランチ `feat/amidakuji-custom-goals`。ツール変更のためオーナー確認後にマージ）。PR #13（チーム分けツール）と PR #14（チーム分けの使い方記事）はマージ済み。PR #1 は閉じ済み。
+- 次の作業: オーナーが今回のあみだくじ改善PRをプレビュー確認してマージ。新ツール「順番決め・席替え」は予定どおり 2026-12-08 に着手（前のツールPRが未マージなら進めず記事作業）。それ以外の回は記事作業（読み物は新規4本。合計10本めど）。
 - デプロイ: u-t-on.com は Cloudflare Workers（u-creative-room）の静的アセット配信。設定は `wrangler.jsonc`（assets.directory = u-t-on）。main は `npx wrangler deploy`、それ以外のブランチは `npx wrangler versions upload` でプレビュー。Pages 側のドメインは無効化済み。
 - 記事候補（未作成）: 透過PNG（suke-touka）、コピペ定型文（copy-pattan）、動画から画像を書き出す手順、あみだくじの使い方など。
-- 気づいた点: Codex の workspace-write サンドボックスはネットワーク不可のため、`node_modules` が無いと Codex 内で `npm ci`／`npm test` が失敗する（jsdom 未導入）。Codex 起動前に作業者が `npm ci` しておくこと。今回は作業者が `npm ci` 後に npm test 105件・npm run check 51項目の成功を確認。
+- 気づいた点: Codex の workspace-write サンドボックスはネットワーク不可のため、`node_modules` が無いと Codex 内で `npm ci`／`npm test` が失敗する（jsdom 未導入）。Codex 起動前に作業者が `npm ci` しておくこと。今回は作業者が `npm ci` 後に npm test 111件・npm run check 51項目の成功を確認。
 - 定期作業: 毎週火・金 10:00ごろ（JST）に1件ずつ改善。
 
 ## 作業記録（新しいものを上に）
+- 2026-12-03: あみだくじの各ゴール（終了場所）に任意の文字を書けるようにした。当たり数は残し、空欄時は従来の当たり／はずれを表示。結果一覧・ステータス・コピー・作り直しにラベルを反映。クエリ `?goals=&wins=&reveal=1` で初期化可能。ツール変更のため PR #15 で確認依頼（未マージ）。担当: コーディがCodex（Sol 6.1）に指示。
 - 2026-12-01: 読み物「チーム分けツールの使い方：授業の班分け・レクリエーションを人数差なく決める手順」追加（PR #14）。チーム分け・あみだくじ・ルーレット重み記事・記事一覧・sitemap から導線、導線テストを追加。担当: コーディがCodex（Sol 6.1）に指示。
 - 2026-11-27: 新ツール「チーム分け・グループ分け」（team-split.*、コアのテスト・UIテスト、出力例・使い方・関連リンク、site-data/index/sitemap 追加）を作成し PR #13 でオーナーに確認依頼（未マージ）。担当: コーディがCodex（Sol 6.1）に指示。
 - 2026-11-25: 作業ブランチの Workers ビルドが毎回失敗していた原因（wrangler.jsonc 不在で versions upload が失敗）を修正（PR #11）。PR #7 をrebaseし、オーナーがマージしてあみだくじ公開。担当: コーディ。

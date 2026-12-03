@@ -2,8 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
-function setup(t) {
-    const dom = new JSDOM(fs.readFileSync('u-t-on/tools/amidakuji.html', 'utf8'), {runScripts:'outside-only'});
+function setup(t, query = '') {
+    const dom = new JSDOM(fs.readFileSync('u-t-on/tools/amidakuji.html', 'utf8'), {runScripts:'outside-only', url:'https://u-t-on.com/tools/amidakuji' + query});
     t.after(() => dom.window.close());
     dom.window.SVGElement.prototype.getTotalLength = () => 700;
     dom.window.matchMedia = () => ({matches:true});
@@ -99,4 +99,73 @@ test('Result numbers come only from the ordered list and remove buttons cannot w
     assert.equal(removeStyle.whiteSpace, 'nowrap');
     assert.equal(removeStyle.flexShrink, '0');
     assert.equal(removeStyle.minWidth, '58px');
+});
+const tick = () => new Promise(resolve => setImmediate(resolve));
+function editGoal(w, index, text) {
+    const input = w.document.querySelectorAll('#goal-inputs input')[index];
+    input.value = text; input.dispatchEvent(new w.Event('input'));
+}
+test('Goal fields resize by bottom position and retain labels across redraws and win changes', t => {
+    const w = setup(t), d = w.document;
+    editGoal(w, 0, '掃除当番'); editGoal(w, 4, '末尾');
+    d.getElementById('regenerate').click();
+    const wins = d.getElementById('win-count'); wins.value = 3; wins.dispatchEvent(new w.Event('change'));
+    assert.equal(d.querySelector('#goal-inputs input').value, '掃除当番');
+    d.querySelector('.amida-name button').click();
+    assert.equal(d.querySelectorAll('#goal-inputs input').length, 4);
+    assert.equal(d.querySelector('#goal-inputs input').value, '掃除当番');
+    d.getElementById('add-name').click();
+    assert.equal(d.querySelectorAll('#goal-inputs input')[4].value, '');
+    assert.ok([...d.querySelectorAll('#results li')].every(n => n.textContent.endsWith('未確認')));
+});
+test('Custom plain text reaches bottoms, results, status and clipboard without interpreting HTML', async t => {
+    const w = setup(t), d = w.document;
+    const labels = ['<img src=x onerror=alert(1)>', '<b>当たり</b>', '掃除当番', 'お菓子', '長い文字'.repeat(100)];
+    labels.forEach((value, i) => editGoal(w, i, value));
+    let copied;
+    w.navigator.clipboard = {writeText: async value => { copied = value; }};
+    d.getElementById('copy-result').click(); await tick();
+    assert.equal(copied, [...d.querySelectorAll('#results li')].map(n => n.textContent).join('\n'));
+    assert.ok(copied.includes('あおい：未確認'));
+    d.getElementById('toggle-bottom').click();
+    assert.deepEqual([...d.querySelectorAll('.amida-bottom')].map(n => n.textContent), labels);
+    d.querySelector('#starts button').click(); await tick();
+    assert.ok(labels.some(value => d.getElementById('status').textContent.endsWith('：' + value)));
+    d.getElementById('show-all').click(); await tick();
+    const results = [...d.querySelectorAll('#results li')].map(n => n.textContent);
+    labels.forEach(value => {
+        assert.ok(results.some(text => text.endsWith('：' + value)));
+        assert.ok(d.getElementById('status').textContent.includes(value));
+    });
+    d.getElementById('copy-result').click(); await tick();
+    assert.equal(copied, results.join('\n'));
+    assert.equal(d.querySelector('#board-wrap img, #board-wrap b, #results img, #results b, #goal-inputs img, #goal-inputs b'), null);
+    d.getElementById('toggle-bottom').click();
+    assert.ok([...d.querySelectorAll('.amida-bottom')].every(n => n.textContent === '？'));
+    d.getElementById('regenerate').click();
+    assert.deepEqual([...d.querySelectorAll('#goal-inputs input')].map(n => n.value), labels);
+});
+test('Query goals, wins and instant reveal initialize safely and clamp counts', async t => {
+    const labels = ['掃除当番', '<img src=x onerror=alert(1)>', '<b>当たり</b>', '賞品', '参加賞'];
+    const w = setup(t, '?goals=' + encodeURIComponent(labels.join(',')) + '&wins=3&reveal=1'), d = w.document;
+    await tick();
+    assert.equal(d.getElementById('win-count').value, '3');
+    assert.equal(d.querySelectorAll('.amida-bottom.winner').length, 3);
+    assert.deepEqual([...d.querySelectorAll('.amida-bottom')].map(n => n.textContent), labels);
+    assert.ok([...d.querySelectorAll('#results li')].every(n => !n.textContent.endsWith('未確認')));
+    assert.equal(d.querySelector('#board-wrap img, #board-wrap b, #results img, #results b'), null);
+    const other = setup(t, '?goals=掃除当番&wins=99').document;
+    assert.equal(other.getElementById('win-count').value, '4');
+    assert.equal(other.querySelectorAll('#goal-inputs input').length, 5);
+    assert.equal(other.querySelectorAll('#goal-inputs input')[1].value, '');
+    assert.ok([...other.querySelectorAll('.amida-bottom')].every(n => n.textContent === '？'));
+});
+test('Blank goals keep the traditional winner labels and clipboard failures explain recovery', async t => {
+    const w = setup(t), d = w.document;
+    editGoal(w, 0, '  ');
+    d.getElementById('toggle-bottom').click();
+    assert.equal([...d.querySelectorAll('.amida-bottom')].filter(n => n.textContent === '当たり').length, 2);
+    assert.equal([...d.querySelectorAll('.amida-bottom')].filter(n => n.textContent === 'はずれ').length, 3);
+    d.getElementById('copy-result').click(); await tick();
+    assert.ok(d.getElementById('status').textContent.includes('コピーできませんでした'));
 });

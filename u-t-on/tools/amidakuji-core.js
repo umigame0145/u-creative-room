@@ -41,7 +41,18 @@
         points.push([column, 1]);
         return { end: column, win: board.bottoms[column], points };
     }
-    const api = { generate, trace };
+    // Return plain text; callers must assign it through textContent or value.
+    function normalizeGoalLabel(value) {
+        return typeof value === 'string' ? value.trim() : '';
+    }
+    function resolveGoalLabel(value, win) {
+        return normalizeGoalLabel(value) || (win ? '当たり' : 'はずれ');
+    }
+    function resizeGoalLabels(labels, n) {
+        validateCount(n);
+        return Array.from({ length: n }, (_, i) => typeof labels[i] === 'string' ? labels[i] : '');
+    }
+    const api = { generate, trace, normalizeGoalLabel, resolveGoalLabel, resizeGoalLabels };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.AmidakujiCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

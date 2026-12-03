@@ -1,5 +1,6 @@
 const SITE_DATA = {
     news: [
+        { date: "2026.12.03", content: "あみだくじのゴールに好きな文字を記載できるようになりました。結果のコピーにも対応しました。" },
         { date: "2026.11.12", content: "名前と当たり数を設定できる「あみだくじ」を公開しました。経路アニメーションと結果一覧で抽選できます。" },
         { date: "2026.11.10", content: "読み物ページを公開しました。画像の差分率、モザイクの注意点、動画のフレームレートなど5本の解説と使い方ガイドを掲載しています。" },
         { date: "2026.11.10", content: "「このサイトについて」に運営者と制作方針を、プライバシーポリシーに免責事項を追加しました。" },
@@ -31,7 +32,7 @@ const SITE_DATA = {
     },
     tools: [
         { id: "team-split", category: "count", name: "チーム分け・グループ分け", description: "人数や名簿から人数差が最大1人になるようランダムに班分け。結果コピー・再シャッフルに対応。", icon: "team-split", url: "tools/team-split", isUpdate: true },
-        { id: "amidakuji", category: "count", name: "あみだくじ", description: "2〜20人の名前と当たり数を設定。線をたどるアニメーションと結果一覧で抽選できます。", icon: "amidakuji", url: "tools/amidakuji", isUpdate: true },
+        { id: "amidakuji", category: "count", name: "あみだくじ", description: "2〜20人の名前・当たり数・ゴールの文字を設定。経路と結果一覧で割り当てを確認・コピーできます。", icon: "amidakuji", url: "tools/amidakuji", isUpdate: true },
         {
             id: "image-compare",
             category: "image",
