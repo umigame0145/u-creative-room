@@ -169,3 +169,34 @@ test('Blank goals keep the traditional winner labels and clipboard failures expl
     d.getElementById('copy-result').click(); await tick();
     assert.ok(d.getElementById('status').textContent.includes('コピーできませんでした'));
 });
+
+test('Published guide query and output example match the tool results and clipboard', async t => {
+    const article = new JSDOM(fs.readFileSync('u-t-on/articles/amidakuji-guide.html', 'utf8'), {url:'https://u-t-on.com/articles/amidakuji-guide'});
+    t.after(() => article.window.close());
+    const query = new URL(article.window.document.getElementById('query-example').href).search;
+    // Same fixed random sequence used when collecting the published example.
+    const dom = new JSDOM(fs.readFileSync('u-t-on/tools/amidakuji.html', 'utf8'), {runScripts:'outside-only', url:'https://u-t-on.com/tools/amidakuji' + query});
+    t.after(() => dom.window.close());
+    const w = dom.window, d = w.document;
+    let seed = 42;
+    Object.defineProperty(w.crypto, 'getRandomValues', {value: array => {
+        for (let i = 0; i < array.length; i++) {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            array[i] = seed;
+        }
+        return array;
+    }});
+    w.SVGElement.prototype.getTotalLength = () => 700;
+    w.matchMedia = () => ({matches:true});
+    let copied;
+    w.navigator.clipboard = {writeText: async text => { copied = text; }};
+    for (const file of ['amidakuji-core.js', 'amidakuji.js']) w.eval(fs.readFileSync('u-t-on/tools/' + file, 'utf8'));
+    await tick();
+    assert.equal(d.getElementById('win-count').value, '2');
+    assert.deepEqual([...d.querySelectorAll('.amida-bottom')].map(n => n.textContent), ['図書係', '掲示係', '配布係', '整頓係', '記録係']);
+    const expected = article.window.document.getElementById('role-output').textContent;
+    assert.equal([...d.querySelectorAll('#results li')].map(n => n.textContent).join('\n'), expected);
+    d.getElementById('copy-result').click();
+    await tick();
+    assert.equal(copied, expected);
+});
