@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>動画から必要なコマだけを画像として書き出す手順：1枚保存・一覧画像・ZIPの使い分け - Uの創作部屋</title><meta name="description" content="動画から欲しい瞬間を1枚だけ保存する方法、全体の流れを一覧画像にする方法、選んだコマをZIPでまとめる方法を、目的別に説明します。範囲の指定、保存形式と大きさの選び方、読み込めないときの対処もまとめています。"><link rel="canonical" href="https://u-t-on.com/articles/video-to-images-guide"><meta property="og:url" content="https://u-t-on.com/articles/video-to-images-guide"><meta property="og:title" content="動画から必要なコマだけを画像として書き出す手順：1枚保存・一覧画像・ZIPの使い分け - Uの創作部屋"><meta property="og:description" content="動画から欲しい瞬間を1枚だけ保存する方法、全体の流れを一覧画像にする方法、選んだコマをZIPでまとめる方法を、目的別に説明します。範囲の指定、保存形式と大きさの選び方、読み込めないときの対処もまとめています。"><meta property="og:type" content="article"><meta property="og:image" content="https://u-t-on.com/common/icon/home_ogp.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../common/icon/home_icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../common/utilities.css"><link rel="stylesheet" href="../common/style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820046630207239" crossorigin="anonymous"></script></head><body class="info-page"><div id="common-header"><a class="fallback-home" href="/">Uの創作部屋</a></div>
+<main id="main-content"><article class="info-article">
+<nav aria-label="パンくずリスト"><ol class="breadcrumb"><li><a href="/">ホーム</a></li><li><a href="/articles/">読み物</a></li><li aria-current="page">動画を画像に書き出す手順</li></ol></nav>
+<p class="eyebrow">GUIDE / VIDEO FRAMES</p>
+<h1>動画から必要なコマだけを画像として書き出す手順：1枚保存・一覧画像・ZIPの使い分け</h1>
+<p class="article-meta"><span>公開日：<time datetime="2026-12-13">2026年12月13日</time></span><span>更新日：<time datetime="2026-12-13">2026年12月13日</time></span><span>著者：<a href="/about">U</a></span><span>関連ツール：<a href="/tools/video-frames">動画コマ分解</a>、<a href="/tools/image-joiner">画像結合</a></span></p>
+<p class="article-lead">動画の一瞬を資料に貼りたい、作品の途中経過を画像で残したい、フォームの動きを1コマずつ見比べたい。再生しながらスクリーンショットを撮ると、狙ったコマを外したり、画面の表示まで写り込んだりしがちです。<a href="/tools/video-frames">動画コマ分解</a>を使って、必要なコマだけを画像として書き出す方法を目的別に説明します。</p>
+<nav class="article-toc" aria-labelledby="toc-video-to-images-guide"><h2 id="toc-video-to-images-guide">この記事の内容</h2><ol><li><a href="#choose">まず目的で書き出し方を選ぶ</a></li><li><a href="#single">欲しい瞬間を1枚だけ保存する</a></li><li><a href="#overview">流れを一覧画像にする</a></li><li><a href="#select">選んだコマをZIPでまとめる</a></li><li><a href="#format">保存形式と画像の大きさ</a></li><li><a href="#trouble">うまくいかないとき</a></li><li><a href="#rights">書き出した画像を使う前に</a></li></ol></nav>
+<h2 id="choose">まず目的で書き出し方を選ぶ</h2>
+<p>動画コマ分解には、いくつかの書き出し方があります。最初に目的をはっきりさせると、余計な画像を大量に作らずに済みます。</p>
+<div class="table-scroll"><table class="article-table"><caption>目的別の書き出し方</caption><thead><tr><th>やりたいこと</th><th>使う機能</th></tr></thead><tbody><tr><td>決まった瞬間を1枚だけ欲しい</td><td>コマ送りして「このコマを保存」</td></tr><tr><td>動画全体の流れをざっと見せたい</td><td>「指定間隔」で分解し「全画像の一覧画像を保存」</td></tr><tr><td>いくつかの瞬間を選んで渡したい</td><td>分解後にコマを選んで「選択した○枚をZIP保存」</td></tr><tr><td>動きを1コマずつ細かく調べたい</td><td>「全フレーム」で分解</td></tr></tbody></table></div>
+<p>動画のコマ数や、何秒間隔で何枚になるかといった計算は、<a href="/articles/video-frame-rate">動画のフレームレートと抽出枚数</a>で詳しく説明しています。この記事では、実際に画像を書き出す操作に絞って進めます。</p>
+<h2 id="single">欲しい瞬間を1枚だけ保存する</h2>
+<ol><li><a href="/tools/video-frames">動画コマ分解</a>を開き、「動画を選択 / ドロップ」からMP4・MOV・WebMの動画を読み込みます。初めてなら「サンプル動画で試す」で操作を確かめられます。</li><li>読み込みが終わると、動画の大きさ・長さ・コマ数が表示されます。スライダーで欲しい場面の近くまで動かします。</li><li>「前のコマ」「次のコマ」で1コマずつ送り、狙った瞬間を表示します。コマ送りは動画に記録された実際のコマの順番です。</li><li>「このコマを保存」を押すと、表示中のコマが1枚の画像として保存されます。</li></ol>
+<p>この方法は分解の処理を待たずに済むため、1〜2枚だけ欲しいときに一番早い方法です。再生画面のスクリーンショットと違い、再生ボタンなどの表示が写り込むこともありません。</p>
+<h2 id="overview">流れを一覧画像にする</h2>
+<ol><li>動画を読み込み、「分解のしかた」で抽出方法を「指定間隔で抽出」にします。</li><li>間隔（秒）を決めます。数秒〜十数秒の動画なら1秒、長い動画なら数秒から試すと枚数が多くなりすぎません。</li><li>動画の一部だけを使う場合は、開始と終了を指定します。欲しいコマを表示して「このコマから開始」「このコマまで含める」を押すと、秒数を手で入力せずに範囲を決められます。開始の時刻は含み、終了の時刻は含みません。</li><li>「画像に分解する」を押し、一覧に並んだ画像を確認します。</li><li>「全画像の一覧画像を保存」を押すと、小さなコマを並べた1枚のJPEGが保存されます。</li></ol>
+<p>一覧画像は全体を見渡すための確認用で、1コマずつは小さく表示されます。細部を見せたいコマや、元の解像度で使いたいコマは、次の方法で個別の画像として保存してください。並べ方を自分で決めたい場合は、個別に保存した画像を<a href="/tools/image-joiner">画像結合</a>で縦や横につなげる方法もあります。</p>
+<h2 id="select">選んだコマをZIPでまとめる</h2>
+<ol><li>「指定間隔」か「全フレーム」で分解します。</li><li>「切り出したコマ」の一覧を左右にスクロールし、欲しい画像をタップして選びます。選んだ画像には緑の枠と「選択中」の表示が付き、離れたコマも自由に選べます。</li><li>「選択した○枚をZIP保存」を押すと、選んだ画像と、そのコマの時刻を記録した時刻表（CSV）が1つのZIPファイルにまとまります。</li></ol>
+<p>選んだ順番が前後しても、保存される順番は動画の中の順番です。次に分解をやり直すと、画面上の画像と選択状態は置き換わるため、必要な画像は先に保存しておきましょう。1回に分解できるのは200枚までで、それを超える場合は保存したあとに「続きの200枚を分解」で続きを処理します。</p>
+<h2 id="format">保存形式と画像の大きさ</h2>
+<ul><li><strong>PNG：</strong>画面録画、文字や線、図解が入った動画に向いています。写真中心の動画ではファイルが大きくなりやすい形式です。</li><li><strong>JPEG：</strong>実写の動画から多くのコマを取り出すときに向いています。画質を下げるほど小さくなりますが、細い文字や輪郭がにじむ場合があります。</li><li><strong>画像の長辺：</strong>まず1,280pxから試し、スマホで軽く確認するだけなら640px、細部を見たいなら1,920pxを選びます。元の動画より大きく引き伸ばす機能ではないため、小さい動画は元の大きさのまま保存されます。</li></ul>
+<p>資料に貼る画像なら長辺1,280pxのPNGかJPEG、たくさん取り出して見比べるだけなら640pxのJPEG、というように用途で決めると迷いません。</p>
+<h2 id="trouble">うまくいかないとき</h2>
+<ul><li><strong>MP4なのに読み込めない：</strong>MP4は入れ物の名前で、中の映像の圧縮方式は動画によって違います。まずサンプル動画が開けるか確かめ、手元の動画だけが開けない場合は別の対応ブラウザで試すか、H.264方式のMP4に変換したコピーを使ってください。</li><li><strong>処理が重い・止まる：</strong>「処理を中止」を押し、抽出済みの画像があれば先に保存します。長辺640px、短い範囲、JPEGの組み合わせにすると負荷を抑えられます。</li><li><strong>色や明るさが違う：</strong>画像は通常の明るさ（SDR）で保存されるため、HDRの動画では再生画面と見え方が変わることがあります。</li></ul>
+<p>動画の解析と書き出しは端末の中で行われ、動画や画像を当サイトのサーバーに送信することはありません。自動のバックアップもないため、必要な画像はその場でダウンロードしてください。</p>
+<h2 id="rights">書き出した画像を使う前に</h2>
+<p>自分で撮った動画でも、映り込んだ人の顔や名札、画面に表示された個人情報などが、静止画にすると読み取りやすくなることがあります。共有や公開の前に画像を拡大して確認し、必要なら隠してから使いましょう。他の人が作った動画から画像を書き出して公開する場合は、その動画の権利にも注意が必要です。</p>
+<div class="article-cta"><a class="primary-link" href="/tools/video-frames">動画コマ分解で画像を書き出す →</a></div>
+</article></main><div id="common-footer"><nav class="fallback-footer"><a href="/articles/">読み物</a><a href="/about">このサイトについて</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav></div><script src="../common/site-data.js"></script><script src="../common/site-manager.js"></script></body></html>
