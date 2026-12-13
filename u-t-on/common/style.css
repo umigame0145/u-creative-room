@@ -423,3 +423,5 @@ main input[type="range"] { min-height: 32px; }
 .review-example .example-screen img { background: #fff; }
 .review-example .example-screen a { display: inline-block; margin-left: .4em; }
 @media (max-width: 700px) { .review-gallery { grid-template-columns: 1fr; } }
+
+.article-card .card-date{display:block;font-size:.8rem;color:#64748b;margin-bottom:.25rem}
