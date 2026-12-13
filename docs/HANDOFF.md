@@ -34,8 +34,8 @@
 - `adsense-review.md`（ローカルのみの検討メモ）と `scripts/__pycache__` はコミットしない。
 - 画面確認はヘッドレスChrome: `google-chrome --headless=new --no-sandbox --window-size=820,1100 --virtual-time-budget=3000 --screenshot=out.png <URL>`
 
-## 現在の状態（2026-12-13 更新）
-- 2026-12-13: PR #16（お知らせ・日付の更新）と #17（読み物3本）はマージ済み。読み物は13本。AdSense再審査はオーナーの判断で申請（未申請）。
+## 現在の状態（2026-12-14 更新）
+- 2026-12-14: PR #16〜#18はマージ済み。読み物2本（choose-lottery-method、event-prep-guide）をPRで確認待ち。マージ後は読み物15本。AdSense再審査はオーナーの判断で申請（未申請）。
 - 未マージPR: なし。PR #15（あみだくじのゴール自由記載）は 2026-12-04 にオーナーがマージし公開済み。
 - 次の作業: 新ツール「順番決め・席替え」を 2026-12-08 に着手（PRを作りオーナー確認後にマージ）。それ以外の回は記事作業（読み物は新規5本。合計10本めど）。
 - デプロイ: u-t-on.com は Cloudflare Workers（u-creative-room）の静的アセット配信。設定は `wrangler.jsonc`（assets.directory = u-t-on）。main は `npx wrangler deploy`、それ以外のブランチは `npx wrangler versions upload` でプレビュー。Pages 側のドメインは無効化済み。
@@ -45,6 +45,7 @@
 - 定期作業: 毎週火・金 10:00ごろ（JST）に1件ずつ改善。
 
 ## 作業記録（新しいものを上に）
+- 2026-12-14: 読み物2本（抽選方法の選び方 choose-lottery-method、イベント準備の手順 event-prep-guide）を追加。記事一覧・sitemap・お知らせ・関連ツール5ページのリンク・テストを更新。npm test / check は未実行。担当: Claude。
 - 2026-12-14: #16・#17のマージ後、ホームのお知らせに読み物3本の公開（12-13付）を追記。担当: Claude。
 - 2026-12-13: AdSenseが12-13に再び「有用性の低いコンテンツ」と判定。PR #16（ホームのお知らせを12-04まで追記、「9つのツール」→「11のツール」、記事一覧に公開日、sitemapの記事にlastmod）と、その上に重ねたドラフトPR #17（読み物3本の下書き：transparent-parts-guide、copy-pattan-guide、video-to-images-guide。出力例の画像は未作成、公開日はマージ時に要修正）を作成。どちらも未マージ。npm test / check はこの環境で未実行。担当: Claude。
 - 2026-12-04: 読み物「あみだくじツールの使い方」（articles/amidakuji-guide.html）追加。ゴール自由記載・当たり数・コピー・作り直し・クエリの使い方と係決め・景品の例、出力例を掲載。記事一覧・sitemap・あみだくじ／チーム分け／ルーレット各ページから導線、導線テスト追加（ブランチ article/amidakuji-guide を main へマージ）。担当: コーディがCodex（Sol 6.1）に指示。
