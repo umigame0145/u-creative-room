@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>画像の一部だけを透明にして重ねる素材を作る手順：PNG保存と半透明の注意点 - Uの創作部屋</title><meta name="description" content="四角・丸の範囲で画像の一部を透明にし、重ねて使える素材にする手順。形と透過度の選び方、PNGとJPEGの違い、保存後の確かめ方、隠す用途に向かない理由を説明します。"><link rel="canonical" href="https://u-t-on.com/articles/transparent-parts-guide"><meta property="og:url" content="https://u-t-on.com/articles/transparent-parts-guide"><meta property="og:title" content="画像の一部だけを透明にして重ねる素材を作る手順：PNG保存と半透明の注意点 - Uの創作部屋"><meta property="og:description" content="四角・丸の範囲で画像の一部を透明にし、重ねて使える素材にする手順。形と透過度の選び方、PNGとJPEGの違い、保存後の確かめ方、隠す用途に向かない理由を説明します。"><meta property="og:type" content="article"><meta property="og:image" content="https://u-t-on.com/common/icon/home_ogp.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../common/icon/home_icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../common/utilities.css"><link rel="stylesheet" href="../common/style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820046630207239" crossorigin="anonymous"></script></head><body class="info-page"><div id="common-header"><a class="fallback-home" href="/">Uの創作部屋</a></div>
+<main id="main-content"><article class="info-article">
+<nav aria-label="パンくずリスト"><ol class="breadcrumb"><li><a href="/">ホーム</a></li><li><a href="/articles/">読み物</a></li><li aria-current="page">一部を透明にする手順</li></ol></nav>
+<p class="eyebrow">GUIDE / TRANSPARENCY</p>
+<h1>画像の一部だけを透明にして重ねる素材を作る手順：PNG保存と半透明の注意点</h1>
+<p class="article-meta"><span>公開日：<time datetime="2026-12-13">2026年12月13日</time></span><span>更新日：<time datetime="2026-12-13">2026年12月13日</time></span><span>著者：<a href="/about">U</a></span><span>関連ツール：<a href="/tools/suke-touka">すけ透過？</a>、<a href="/tools/koko-ni-mosaic">KOKOにモザイク</a></span></p>
+<p class="article-lead">「写真の上に重ねる枠を作りたい」「名札の文字の部分だけ抜いて、あとから別の名前を重ねたい」。画像全体ではなく一部だけを透明にしたい場面は意外と多くあります。ここでは<a href="/tools/suke-touka">すけ透過？</a>を使い、範囲を決めて透明にし、重ねて使える形で保存するまでを順番に説明します。</p>
+<nav class="article-toc" aria-labelledby="toc-transparent-parts-guide"><h2 id="toc-transparent-parts-guide">この記事の内容</h2><ol><li><a href="#uses">一部だけ透明にすると便利な場面</a></li><li><a href="#prepare">始める前に決めておくこと</a></li><li><a href="#steps">すけ透過？で透明にする手順</a></li><li><a href="#settings">形・角度・透過度の選び方</a></li><li><a href="#save">PNGで保存し、透明を確かめる</a></li><li><a href="#caution">隠す目的には使わない</a></li></ol></nav>
+<h2 id="uses">一部だけ透明にすると便利な場面</h2>
+<p>透明な部分は、その下に置いたものが見える「穴」になります。そのため、次のように別の画像や文字と重ねる前提の素材づくりに向いています。</p>
+<ul><li><strong>差し替え用の土台：</strong>名札やカードの名前欄だけを透明にしておくと、資料作成ソフトやデザインアプリで下に文字を置き、同じ土台を何人分にも使い回せます。</li><li><strong>写真フレーム：</strong>枠の画像の中央を四角や丸で抜けば、下に置いた写真が窓からのぞくように見えます。</li><li><strong>透かし風の演出：</strong>透過度を100%ではなく50%前後にすると、下の色がうっすら混ざった表現になります。</li></ul>
+<p>逆に、人物や物の輪郭に沿って背景を切り抜く作業には向きません。すけ透過？は四角か丸の範囲を指定して透明にする道具で、輪郭を自動で認識する機能はないためです。</p>
+<h2 id="prepare">始める前に決めておくこと</h2>
+<ol><li><strong>元画像を残す。</strong>透明にした結果は別名で保存し、元のファイルは上書きしないでおきます。やり直しや範囲の微修正がしやすくなります。</li><li><strong>どこを抜くかを決める。</strong>抜きたい範囲が四角か丸か、斜めに傾いているかを先に見ておくと、設定で迷いません。</li><li><strong>どこで使うかを確かめる。</strong>重ねる先のアプリや投稿先がPNGの透明を扱えるかを確認します。透明に対応しない場所では、透明部分が白や黒で表示されることがあります。</li></ol>
+<h2 id="steps">すけ透過？で透明にする手順</h2>
+<ol><li><a href="/tools/suke-touka">すけ透過？</a>を開き、画像をドラッグ＆ドロップするか、「ファイルを選択」で読み込みます。コピーした画像を貼り付けて読み込むこともできます。</li><li>「設定」で形を「四角」か「丸」から選びます。四角は横幅・縦幅・回転角、丸は直径をピクセルで指定します。</li><li>画像の上をクリック（スマホではタップ）すると、その位置に範囲のプレビューが表示されます。確定する前なら、位置やサイズを何度でも変えられます。</li><li>「微調整」の矢印ボタンやキーボードで、範囲を1ピクセルずつ動かして位置を合わせます。</li><li>透過度を決めて「適用（決定）」を押します。プレビューのままでは保存されないので、必ず適用してから次へ進みます。</li><li>出力形式でPNGを選び、「保存（ダウンロード）」で書き出します。間違えたときは「元に戻す」、最初からやり直すときは「全クリア」を使います。</li></ol>
+<p>画像の読み込みから保存まではブラウザの中で処理され、画像を当サイトのサーバーへ送信することはありません。</p>
+<h2 id="settings">形・角度・透過度の選び方</h2>
+<h3>四角と丸</h3>
+<p>名前欄や表のセルなど、まっすぐな範囲を抜くなら四角、顔写真の窓やアイコンの中心なら丸が合います。四角は横と縦を別々に指定できるため、細長い欄にも合わせやすくなります。</p>
+<h3>回転角</h3>
+<p>斜めに撮った書類や、傾けて配置した文字の範囲を抜くときは、回転角（-180〜180度）を使います。まず幅と高さを合わせてから角度を少しずつ変え、最後に1ピクセル単位の微調整で位置を整えると失敗が減ります。</p>
+<h3>透過度</h3>
+<p>透過度100%は範囲を完全に透明にし、0%では変化しません。その間の値では元の内容が残ったまま、下の色が透けて見えます。重ねる土台を作るなら100%、透かしのような演出なら30〜60%あたりから試し、仕上がりを見て決めるとよいでしょう。編集中はキャンバスの背景にチェッカーボード（市松模様）が表示されるので、どこがどれだけ透けているかを確認しながら調整できます。</p>
+<h2 id="save">PNGで保存し、透明を確かめる</h2>
+<p>透明を残したいときはPNGで保存します。JPEGは透明を記録できない形式なので、透明にした部分は白で塗りつぶされます。ファイルを小さくしたいだけならJPEGでも構いませんが、重ね素材として使う場合はPNGを選んでください。形式ごとの違いは<a href="/articles/image-formats">PNG・JPEG・WebPの違いと「透明」の扱い</a>で詳しく比べています。</p>
+<p>保存したPNGは、白い背景の画面で開くと透明部分が白に見え、透明になっているかどうか分かりにくいことがあります。重ねる先のアプリに実際に配置して、色の付いた背景や写真の上で確かめるのが確実です。思った位置からずれていたら、元画像から読み込み直して範囲を合わせ直します。</p>
+<h2 id="caution">隠す目的には使わない</h2>
+<p>透明化は「見せたい部分を作る」ための加工で、情報を安全に隠す方法ではありません。半透明では元の文字が読める場合がありますし、透明にした範囲がずれていれば一部が残ります。名前や住所、番号などを隠したい場合は、透明にするのではなく塗りつぶす方法を選び、共有前に拡大して残りがないか確認してください。モザイクで隠すときの注意点は<a href="/articles/mosaic-leak">モザイクで情報が漏れる例と、画像を共有する前の安全な隠し方</a>にまとめています。範囲を指定してモザイクをかけたい場合は<a href="/tools/koko-ni-mosaic">KOKOにモザイク</a>も使えます。</p>
+<div class="article-cta"><a class="primary-link" href="/tools/suke-touka">すけ透過？で画像を透明にする →</a></div>
+</article></main><div id="common-footer"><nav class="fallback-footer"><a href="/articles/">読み物</a><a href="/about">このサイトについて</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav></div><script src="../common/site-data.js"></script><script src="../common/site-manager.js"></script></body></html>
