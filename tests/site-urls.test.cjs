@@ -26,13 +26,13 @@ test('Article pages resolve shared assets from the articles folder', () => {
         const d = dom.window.document;
         assert.equal(d.querySelector('#menuDrawer [aria-current="page"]').getAttribute('href'), '/articles/');
         assert.match(d.querySelector('.drawer-panel img').getAttribute('src'), /^\.\.\/common\/icon\//);
-        assert.equal(d.querySelectorAll('.article-card').length, 13);
+        assert.equal(d.querySelectorAll('.article-card').length, 15);
     } finally { dom.window.close(); }
 });
 test('Canonical URLs and the sitemap use extensionless URLs', () => {
     const sitemap = fs.readFileSync('u-t-on/sitemap.xml', 'utf8');
     assert.doesNotMatch(sitemap, /\.html</);
-    for (const slug of ['image-diff-rate', 'mosaic-leak', 'video-frame-rate', 'combine-screenshots', 'image-formats', 'roulette-weights', 'images-to-pdf', 'counter-counting', 'team-split-guide', 'amidakuji-guide', 'transparent-parts-guide', 'copy-pattan-guide', 'video-to-images-guide']) {
+    for (const slug of ['image-diff-rate', 'mosaic-leak', 'video-frame-rate', 'combine-screenshots', 'image-formats', 'roulette-weights', 'images-to-pdf', 'counter-counting', 'team-split-guide', 'amidakuji-guide', 'transparent-parts-guide', 'copy-pattan-guide', 'video-to-images-guide', 'choose-lottery-method', 'event-prep-guide']) {
         const html = fs.readFileSync(`u-t-on/articles/${slug}.html`, 'utf8');
         assert.match(html, new RegExp(`<link rel="canonical" href="https://u-t-on.com/articles/${slug}">`));
         assert.ok(sitemap.includes(`<loc>https://u-t-on.com/articles/${slug}</loc>`));
@@ -160,6 +160,31 @@ test('New guides are linked from the article list and their tools', () => {
             const dom = new JSDOM(fs.readFileSync(`u-t-on/tools/${tool}.html`, 'utf8'));
             try {
                 assert.ok([...dom.window.document.querySelectorAll('[aria-label="関連記事"] a')].some(a => a.getAttribute('href') === `/articles/${slug}`), `${tool} -> ${slug}`);
+            } finally { dom.window.close(); }
+        }
+        const art = new JSDOM(fs.readFileSync(`u-t-on/articles/${slug}.html`, 'utf8'));
+        try {
+            const d = art.window.document;
+            assert.equal(d.querySelectorAll('h1').length, 1);
+            for (const a of d.querySelectorAll('.article-toc a')) assert.ok(d.getElementById(a.hash.slice(1)), a.hash);
+            for (const tool of tools) assert.ok(d.querySelector(`main a[href="/tools/${tool}"]`), tool);
+        } finally { art.window.close(); }
+    }
+});
+
+test('Choosing and event guides are linked from the article list and their tools', () => {
+    const pairs = { 'choose-lottery-method': ['amidakuji', 'my-roulette', 'team-split'], 'event-prep-guide': ['copy-pattan', 'amidakuji', 'team-split', 'any-counter'] };
+    const list = new JSDOM(fs.readFileSync('u-t-on/articles/index.html', 'utf8'));
+    try {
+        for (const slug of Object.keys(pairs)) {
+            assert.ok([...list.window.document.querySelectorAll('.article-card')].some(a => a.getAttribute('href') === `/articles/${slug}`), slug);
+        }
+    } finally { list.window.close(); }
+    for (const [slug, tools] of Object.entries(pairs)) {
+        for (const tool of tools) {
+            const dom = new JSDOM(fs.readFileSync(`u-t-on/tools/${tool}.html`, 'utf8'));
+            try {
+                assert.ok([...dom.window.document.querySelectorAll('aside.tool-guide a')].some(a => a.getAttribute('href') === `/articles/${slug}`), `${tool} -> ${slug}`);
             } finally { dom.window.close(); }
         }
         const art = new JSDOM(fs.readFileSync(`u-t-on/articles/${slug}.html`, 'utf8'));
