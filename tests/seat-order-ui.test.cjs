@@ -1,0 +1,72 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { JSDOM } = require('jsdom');
+function setup(t) {
+    const dom = new JSDOM(fs.readFileSync('u-t-on/tools/seat-order.html', 'utf8'), { runScripts: 'outside-only' });
+    t.after(() => dom.window.close());
+    for (const file of ['seat-order-core.js', 'seat-order.js']) dom.window.eval(fs.readFileSync('u-t-on/tools/' + file, 'utf8'));
+    const w = dom.window, d = w.document;
+    const edit = (id, value) => { d.getElementById(id).value = value; d.getElementById(id).dispatchEvent(new w.Event('input', { bubbles: true })); };
+    const setMode = value => { const radio = d.querySelector(`input[name="mode"][value="${value}"]`); radio.checked = true; radio.dispatchEvent(new w.Event('change', { bubbles: true })); };
+    const generate = () => d.getElementById('settings').dispatchEvent(new w.Event('submit', { cancelable: true }));
+    let copied;
+    Object.defineProperty(w.navigator, 'clipboard', { configurable: true, value: { writeText: async text => { copied = text; } } });
+    const copy = async () => { d.getElementById('copy-result').click(); await new Promise(resolve => setImmediate(resolve)); return copied; };
+    return { w, d, edit, setMode, generate, copy };
+}
+test('Order mode lists every member once and copies the displayed order', async t => {
+    const { d, generate, copy } = setup(t);
+    assert.equal(d.getElementById('seat-settings').hidden, true);
+    assert.equal(d.getElementById('copy-result').disabled, true);
+    generate();
+    const items = [...d.querySelectorAll('#results ol li')].map(li => li.textContent);
+    assert.equal(items.length, 12);
+    assert.equal(new Set(items).size, 12);
+    d.getElementById('regenerate').click();
+    const shown = [...d.querySelectorAll('#results ol li')].map(li => li.textContent);
+    assert.equal(await copy(), shown.map((name, i) => `${i + 1}番 ${name}`).join('\n'));
+    assert.equal(d.getElementById('status').textContent, '結果をコピーしました。');
+});
+test('Seat mode renders a front-labelled grid with empty seats, front marks and matching copy text', async t => {
+    const { d, edit, setMode, generate, copy } = setup(t);
+    setMode('seats');
+    assert.equal(d.getElementById('seat-settings').hidden, false);
+    edit('member-names', '*<b>ダミー</b>\nあおい\nけん\nさき\nたく\nなお\nみく');
+    assert.equal(d.getElementById('member-count').disabled, true);
+    edit('row-count', 2); edit('col-count', 4); generate();
+    const rows = [...d.querySelectorAll('.seat-table tbody tr')].map(tr => [...tr.querySelectorAll('td')].map(td => td.textContent));
+    assert.equal(rows.length, 2);
+    assert.ok(rows.every(row => row.length === 4));
+    assert.ok(rows[0].includes('<b>ダミー</b>'));
+    assert.equal(d.querySelector('#results b'), null);
+    assert.deepEqual(rows[1].slice(3), ['（空席）']);
+    assert.equal(d.querySelectorAll('.seat-table td.is-empty').length, 1);
+    assert.match(d.getElementById('status').textContent, /7人を2列×4席に配置しました（空席1）/);
+    assert.equal(await copy(), ['前（黒板・教卓側）', ...rows.map((row, i) => `前から${i + 1}列目：${row.join('／')}`)].join('\n'));
+});
+test('Edits clear results, invalid settings show errors and clipboard failure is handled', async t => {
+    const { w, d, edit, setMode, generate } = setup(t);
+    setMode('seats'); edit('row-count', 2); edit('col-count', 3); generate();
+    assert.match(d.getElementById('status').textContent, /席が足りません。12人に対して席は6席です/);
+    assert.equal(d.getElementById('results').children.length, 0);
+    assert.equal(d.getElementById('copy-result').disabled, true);
+    edit('col-count', 6); generate();
+    assert.equal(d.querySelectorAll('.seat-table td.is-empty').length, 0);
+    Object.defineProperty(w.navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('denied'); } } });
+    d.getElementById('copy-result').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.match(d.getElementById('status').textContent, /コピーできません/);
+    d.getElementById('fill-mode').value = 'random';
+    d.getElementById('fill-mode').dispatchEvent(new w.Event('change', { bubbles: true }));
+    assert.equal(d.getElementById('results').children.length, 0);
+    setMode('order');
+    assert.equal(d.getElementById('seat-settings').hidden, true);
+    edit('member-count', 1); generate();
+    assert.match(d.getElementById('status').textContent, /人数は2〜500人/);
+});
+test('Page has no inline scripts or handlers', () => {
+    const d = new JSDOM(fs.readFileSync('u-t-on/tools/seat-order.html', 'utf8')).window.document;
+    assert.equal(d.querySelectorAll('script:not([src])').length, 0);
+    for (const element of d.querySelectorAll('*')) for (const attribute of element.attributes) assert.ok(!/^on/i.test(attribute.name));
+});

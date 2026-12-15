@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <script src="../common/tool-utils.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>順番決め・席替え | 発表順や座席をランダムに決める - Uの創作部屋</title>
+    <meta name="description" content="2〜500人の発表順・順番をランダムに決めたり、縦横の席数を指定して席替えの座席表を作れます。前の席の希望（*印）、空席の置き方、結果コピーに対応。">
+
+    <meta property="og:url" content="https://u-t-on.com/tools/seat-order" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="順番決め・席替え | 発表順や座席をランダムに決める - Uの創作部屋" />
+    <meta property="og:description" content="2〜500人の発表順・順番をランダムに決めたり、縦横の席数を指定して席替えの座席表を作れます。前の席の希望（*印）、空席の置き方、結果コピーに対応。" />
+    <meta property="og:image" content="https://u-t-on.com/common/icon/home_ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="stylesheet" href="../common/utilities.css">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="seat-order.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820046630207239"
+     crossorigin="anonymous"></script>
+<link rel="canonical" href="https://u-t-on.com/tools/seat-order">
+<link rel="icon" href="../common/icon/home_icon.svg" type="image/svg+xml">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col">
+<div id="common-header"><a class="fallback-home" href="/">Uの創作部屋 · ツール一覧</a></div>
+<main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+<div class="tool-page-heading"><p class="eyebrow">カウント・抽選</p><h1>順番決め・席替え</h1><p>発表順や当番の順番をランダムに決めたり、座席表の形で席替えができます。</p></div>
+<div class="seat-layout">
+<section class="seat-panel" aria-labelledby="settings-title"><h2 id="settings-title">決め方とメンバー</h2>
+<form id="settings">
+<fieldset class="seat-modes"><legend>決めるもの</legend><label><input type="radio" name="mode" value="order" checked> 順番（1番〜）</label><label><input type="radio" name="mode" value="seats"> 席替え（座席表）</label></fieldset>
+<label for="member-count">人数（名前を入力しない場合）</label><input id="member-count" type="number" min="2" max="500" step="1" value="12" required>
+<label for="member-names">メンバー名（任意・1行1名）</label><textarea id="member-names" rows="8" aria-describedby="names-hint" placeholder="あおい&#10;けん&#10;*さき"></textarea>
+<p id="names-hint" class="seat-hint">名前は1人40文字まで、空行は無視します。名前があれば名簿の人数を優先し、未入力なら「メンバー1」から番号を付けます。席替えでは、名前の先頭に「*」を付けた人を前の列に配置します（順番決めでは「*」は無視します）。</p>
+<fieldset id="seat-settings" class="seat-grid-settings" hidden><legend>座席の形</legend>
+<label for="row-count">縦の列数（前から何列）</label><input id="row-count" type="number" min="1" max="20" step="1" value="3" required>
+<label for="col-count">横の席数（1列に何席）</label><input id="col-count" type="number" min="1" max="20" step="1" value="4" required>
+<label for="fill-mode">空席の置き方</label><select id="fill-mode"><option value="front">前から詰める（空席は後ろの右側）</option><option value="random">空席もランダムに散らす</option></select>
+</fieldset>
+<p class="seat-hint">入力と抽選はブラウザ内で処理し、名前や結果は送信・保存しません。</p><button class="primary" type="submit">決める</button></form></section>
+<section class="seat-panel" aria-labelledby="results-title"><h2 id="results-title">結果</h2><div class="seat-actions"><button id="regenerate" type="button" disabled>やり直す（再シャッフル）</button><button id="copy-result" type="button" disabled>結果をコピー</button></div><p id="status" class="seat-status" role="status" aria-live="polite"></p><div id="results" class="seat-results"></div></section></div>
+<section class="tool-guide" aria-labelledby="guide-title"><p class="eyebrow">使い方とヒント</p><h2 id="guide-title">順番決め・席替えの使い方</h2>
+<ol><li>「順番」か「席替え」を選びます。</li><li>人数を指定するか、メンバー名を1行に1名ずつ入力します。</li><li>席替えの場合は、教室の座席に合わせて縦の列数と横の席数、空席の置き方を指定します。</li><li>「決める」を押し、結果を「結果をコピー」でチャットや配布用の文書に貼り付けます。</li><li>もう一度抽選する場合は「やり直す（再シャッフル）」を押します。設定を編集すると結果が消えるので、再度「決める」を押してください。</li></ol>
+<h3>出力例1：5人の発表順を決める</h3><p>架空の名簿「あおい・けん・さき・たく・なお」を入力した場合の出力例です。抽選のたびに順番は変わります。</p><pre class="seat-example">1番 なお
+2番 あおい
+3番 たく
+4番 さき
+5番 けん</pre>
+<h3>出力例2：7人を2列×4席に席替えする（前の席の希望あり）</h3><p>「*さき」のように先頭に「*」を付けた人は前の列に入ります。空席の置き方は「前から詰める」です。</p><pre class="seat-example">前（黒板・教卓側）
+前から1列目：けん／さき／なお／あおい
+前から2列目：みく／たく／りょう／（空席）</pre>
+<h3>具体的な使い方</h3><ul><li>クラスの席替え：35人を縦5列×横7席に配置すると、ちょうど埋まります。視力などの理由で前の席が必要な人は名前の先頭に「*」を付けると、前の列の中でランダムに座席が決まります。</li><li>発表・スピーチの順番：ゼミや朝礼のスピーチ順を名簿から決め、「1番 ○○」の形でコピーして共有できます。</li><li>当番・ゲームの順番：掃除当番の順番や、ボードゲームの手番を偏りなく決められます。</li><li>会議・研修の座席：30人を縦4列×横8席（32席）に配置すると2席が空きます。空席を後ろにまとめるか、散らすかを選べます。</li></ul>
+<div class="guide-note"><h3>ランダムの仕組みについて</h3><p>Fisher–Yates法で名簿をシャッフルし、順番決めではその並びを1番から順に表示します。席替えでは、使う席を決めたあと、「*」の付いた人を前の列の席から、残りの人を残りの席からそれぞれランダムに割り当てます。「*」の人が前の1列に収まらない場合は、必要な列まで範囲を広げます。</p><p>乱数は利用可能ならcrypto.getRandomValuesを使用し、整数化の偏りを避けるため範囲外の値を引き直します。使えない環境ではMath.randomを使います。前回と同じ席や隣同士になることもあり、過去の座席や相性は考慮しません。</p></div>
+<h3>よくある質問</h3><details><summary>人数より席が少ない場合は？</summary><p>「席が足りません」と表示されます。縦の列数か横の席数を増やしてください。人数より席が多い場合は空席ができます。</p></details><details><summary>座席表はどちらが前ですか？</summary><p>表の上側が前（黒板・教卓側）で、左右は前を向いて座ったときの左右です。教卓から見ると左右が逆になるので、掲示・配布する前に教室の向きと合っているか確認してください。</p></details><details><summary>コピーできない場合は？</summary><p>ブラウザの権限などでコピーに失敗することがあります。結果の文字を選択して手動でコピーしてください。</p></details><details><summary>名前や結果は保存されますか？</summary><p>このツールでは保存しません。ページを再読み込みすると消えます。サイトの広告などについては<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p></details></section>
+<aside class="tool-guide" aria-label="関連記事・関連ツール"><h2>関連記事・関連ツール</h2><p><a href="/articles/choose-lottery-method">ルーレット・あみだくじ・チーム分けの使い分け →</a></p><p><a href="/articles/event-prep-guide">イベントの係決め・班分けを進める手順 →</a></p><p><a href="/tools/team-split">人数差なく班に分けるならチーム分け →</a></p><p><a href="/tools/amidakuji">当番や当たりを決めるならあみだくじ →</a></p><p><a href="/tools/my-roulette">項目を抽選するならmyルーレット →</a></p></aside>
+<noscript><p>このツールを使うにはJavaScriptを有効にしてください。</p></noscript></main>
+<div id="common-footer"><nav class="fallback-footer"><a href="/articles/">読み物</a><a href="/about">このサイトについて</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav></div>
+<script src="../common/site-data.js"></script><script src="../common/site-manager.js"></script><script src="seat-order-core.js"></script><script src="seat-order.js"></script>
+</body></html>
