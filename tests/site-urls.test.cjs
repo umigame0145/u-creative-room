@@ -196,3 +196,15 @@ test('Choosing and event guides are linked from the article list and their tools
         } finally { art.window.close(); }
     }
 });
+
+test('Home page counts match the actual number of tools and articles', () => {
+    const fs = require('node:fs');
+    const home = fs.readFileSync('u-t-on/index.html', 'utf8');
+    const toolCards = (home.match(/class="tool-card[\s"]/g) || []).length;
+    assert.match(home, new RegExp(`<span id="tool-count" role="status">${toolCards}個のツール</span>`));
+    assert.match(home, new RegExp(`${toolCards}のツールを`));
+    const listing = fs.readFileSync('u-t-on/articles/index.html', 'utf8');
+    const articles = new Set(listing.match(/href="\/articles\/[a-z0-9-]+"/g)).size;
+    assert.equal(articles, fs.readdirSync('u-t-on/articles').filter(f => f.endsWith('.html') && f !== 'index.html').length);
+    assert.match(home, new RegExp(`<span>全${articles}本</span>`));
+});
