@@ -16,6 +16,7 @@ const SITE_DATA = {
         { date: "2026.03.04", content: "「Uの創作部屋」を公開しました。" }
     ],
     icons: {
+        "warikan": "warikan_icon.svg",
         "seat-order": "seat-order_icon.svg",
         "team-split": "team-split_icon.svg",
         "amidakuji": "amidakuji_icon.svg",
@@ -32,6 +33,7 @@ const SITE_DATA = {
         "smartphone-rush": "smartphone-rush_icon.svg"
     },
     tools: [
+        { id: "warikan", category: "count", name: "割り勘計算", description: "合計を人数で割り勘。上司・学生などの比率、100円単位などの端数処理、立て替えた人への送金一覧（精算）に対応。", icon: "warikan", url: "tools/warikan", isUpdate: true },
         { id: "seat-order", category: "count", name: "順番決め・席替え", description: "発表順をランダムに決めたり、縦横の席数を指定して席替えの座席表を作成。前の席の希望・結果コピーに対応。", icon: "seat-order", url: "tools/seat-order", isUpdate: true },
         { id: "team-split", category: "count", name: "チーム分け・グループ分け", description: "人数や名簿から人数差が最大1人になるようランダムに班分け。結果コピー・再シャッフルに対応。", icon: "team-split", url: "tools/team-split", isUpdate: true },
         { id: "amidakuji", category: "count", name: "あみだくじ", description: "2〜20人の名前・当たり数・ゴールの文字を設定。経路と結果一覧で割り当てを確認・コピーできます。", icon: "amidakuji", url: "tools/amidakuji", isUpdate: true },
@@ -139,6 +141,7 @@ const SITE_DATA = {
                 { name: "myルーレット", url: "tools/my-roulette" },
                 { name: "チーム分け・グループ分け", url: "tools/team-split" },
                 { name: "順番決め・席替え", url: "tools/seat-order" },
+                { name: "割り勘計算", url: "tools/warikan" },
                 { name: "あみだくじ", url: "tools/amidakuji" }
             ]
         },

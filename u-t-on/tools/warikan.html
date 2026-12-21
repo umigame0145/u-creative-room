@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <script src="../common/tool-utils.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>割り勘計算 | 傾斜・端数処理・立て替え精算に対応 - Uの創作部屋</title>
+    <meta name="description" content="飲み会や旅行の割り勘を計算。上司・学生などの比率（傾斜）、10円・100円・1000円単位の端数処理、幹事の負担額、立て替えた人への送金一覧（精算）に対応。結果はコピーできます。">
+
+    <meta property="og:url" content="https://u-t-on.com/tools/warikan" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="割り勘計算 | 傾斜・端数処理・立て替え精算に対応 - Uの創作部屋" />
+    <meta property="og:description" content="飲み会や旅行の割り勘を計算。上司・学生などの比率（傾斜）、10円・100円・1000円単位の端数処理、幹事の負担額、立て替えた人への送金一覧（精算）に対応。結果はコピーできます。" />
+    <meta property="og:image" content="https://u-t-on.com/common/icon/home_ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="stylesheet" href="../common/utilities.css">
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="warikan.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820046630207239"
+     crossorigin="anonymous"></script>
+<link rel="canonical" href="https://u-t-on.com/tools/warikan">
+<link rel="icon" href="../common/icon/home_icon.svg" type="image/svg+xml">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col">
+<div id="common-header"><a class="fallback-home" href="/">Uの創作部屋 · ツール一覧</a></div>
+<main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+<div class="tool-page-heading"><p class="eyebrow">カウント・計算</p><h1>割り勘計算</h1><p>飲み会や旅行の費用を人数で割ります。比率で負担に差を付けたり、何人かが立て替えた分を「誰が誰にいくら払うか」まで計算できます。</p></div>
+<div class="wari-layout">
+<section class="wari-panel" aria-labelledby="settings-title"><h2 id="settings-title">計算の設定</h2>
+<form id="settings" novalidate>
+<fieldset class="wari-modes"><legend>計算するもの</legend><label><input type="radio" name="mode" value="split" checked> 割り勘（合計を人数で分ける）</label><label><input type="radio" name="mode" value="settle"> 立て替え精算（誰が誰に払う）</label></fieldset>
+<fieldset id="split-settings"><legend>割り勘</legend>
+<label for="total">合計金額（円）</label><input id="total" type="text" inputmode="numeric" autocomplete="off" placeholder="例：25,000" aria-describedby="total-hint">
+<p id="total-hint" class="wari-hint">「25,000」「25000円」のようにカンマや「円」が付いていても計算できます。</p>
+<p class="wari-subtitle">参加者の区分と比率</p>
+<p class="wari-hint">全員同じ金額なら区分は1つで構いません。上司は1.5、学生は0.5のように比率を変えると、その割合で負担が変わります。比率0の区分（主賓など）は支払いなしになります。</p>
+<div id="groups" class="wari-rows"></div>
+<button id="add-group" type="button" class="wari-add">＋ 区分を追加</button>
+<label for="unit">端数の単位</label><select id="unit"><option value="1">1円単位</option><option value="10">10円単位</option><option value="100" selected>100円単位</option><option value="500">500円単位</option><option value="1000">1000円単位</option></select>
+<fieldset class="wari-modes wari-rounding"><legend>端数の扱い</legend><label><input type="radio" name="rounding" value="up" checked> 多めに集める（各自切り上げ・余りが出る）</label><label><input type="radio" name="rounding" value="organizer"> 幹事が端数を払う（合計ぴったり）</label></fieldset>
+<p class="wari-hint">「幹事が端数を払う」では、幹事以外は単位に切り捨てた金額を払い、残りを幹事1人が払います。幹事は、比率が0より大きい最初の区分の1人として計算します。</p>
+</fieldset>
+<fieldset id="settle-settings" hidden><legend>立て替え精算</legend>
+<p class="wari-hint">旅行や買い出しで、立て替えた人ごとの合計額を入力します。立て替えていない人は空欄（0円）のままにしてください。合計を全員で均等に負担する前提で計算します。</p>
+<div id="members" class="wari-rows"></div>
+<button id="add-member" type="button" class="wari-add">＋ メンバーを追加</button>
+</fieldset>
+<p class="wari-hint">入力と計算はブラウザ内で処理し、金額や名前は送信・保存しません。</p><button class="primary" type="submit">計算する</button></form></section>
+<section class="wari-panel" aria-labelledby="results-title"><h2 id="results-title">結果</h2><div class="wari-actions"><button id="copy-result" type="button" disabled>結果をコピー</button></div><p id="status" class="wari-status" role="status" aria-live="polite"></p><div id="results" class="wari-results"></div></section></div>
+<section class="tool-guide" aria-labelledby="guide-title"><p class="eyebrow">使い方とヒント</p><h2 id="guide-title">割り勘計算の使い方</h2>
+<ol><li>「割り勘」か「立て替え精算」を選びます。</li><li>割り勘では合計金額を入力し、区分ごとに人数と比率を指定します。全員同額なら区分1つに全員の人数を入れます。</li><li>集金しやすいように端数の単位（100円単位など）と、端数の扱い（多めに集めるか、幹事が払うか）を選びます。</li><li>立て替え精算では、メンバーの名前と立て替えた金額を入力します。</li><li>「計算する」を押し、「結果をコピー」でグループのチャットなどに貼り付けます。設定を変えると結果が消えるので、もう一度「計算する」を押してください。</li></ol>
+<h3>出力例1：上司・学生で比率を変えて、100円単位で多めに集める</h3><p>架空の飲み会の例です。合計25,000円、一般5人（比率1）、学生3人（比率0.5）、100円単位、「多めに集める」を選んだ場合のコピー結果です。</p><pre class="wari-example" id="example-split-up">合計 25,000円を8人で割り勘（100円単位・多めに集める）
+一般 5人：1人 3,900円（小計 19,500円）
+学生 3人：1人 2,000円（小計 6,000円）
+集める合計：25,500円（余り 500円）</pre>
+<p>計算上の1人あたりは一般3,846.15円、学生1,923.08円です。それぞれ100円単位に切り上げるので、合計より500円多く集まります。余りは二次会の足しにする、次回に繰り越すなど、使い道を先に決めておくと揉めません。</p>
+<h3>出力例2：同じ条件で、幹事が端数を払う</h3><p>出力例1と同じ入力で「幹事が端数を払う」を選んだ場合です。幹事以外は100円単位に切り捨て、残りを幹事が払うので、集める合計は25,000円ぴったりになります。</p><pre class="wari-example" id="example-split-organizer">合計 25,000円を8人で割り勘（100円単位・幹事が端数を払う）
+一般 4人：1人 3,800円（小計 15,200円）
+学生 3人：1人 1,900円（小計 5,700円）
+幹事（一般）：4,100円
+集める合計：25,000円（ぴったり）</pre>
+<h3>出力例3：旅行の立て替えを精算する</h3><p>架空の4人旅行で、あおいさんが宿代12,000円、けんさんがガソリン代と高速代7,500円、さきさんが買い出し3,000円を立て替え、たくさんは立て替えなしの場合です。合計22,500円を4人で割ると1人5,625円です。</p><pre class="wari-example" id="example-settle">立て替えの合計 22,500円を4人で精算（1人 5,625円）
+たく → あおい：5,625円
+さき → けん：1,875円
+さき → あおい：750円</pre>
+<p>結果の表には、各自の立て替え額・負担額・差額（受け取る額または払う額）も表示されます。</p>
+<h3>具体的な使い方</h3><ul><li>飲み会・歓送迎会：会計の合計を入れ、役職や学生かどうかで比率を変えます。送別される人や主賓は比率0の区分にすると支払いなしになります。</li><li>集金しやすい金額にする：現金で集めるなら100円や500円単位、1000円単位にすると小銭が減ります。キャッシュレスで送金するなら1円単位でも手間は変わりません。</li><li>旅行・合宿の精算：宿、交通費、食材などを別々の人が払った場合に、立て替え精算で送金の一覧を作ります。各自が何に払ったかは、メモしておいた合計を入力します。</li><li>プレゼントや差し入れの共同購入：誰か1人がまとめて買った場合は、その人だけ立て替え額を入れて精算すると、残りの人が払う額がわかります。</li></ul>
+<div class="guide-note"><h3>計算の仕組みについて</h3><p>割り勘では、合計金額を「人数×比率」の合計で割り、各区分の比率を掛けて計算上の1人あたりを出します。「多めに集める」は各自の金額を単位に切り上げ、「幹事が端数を払う」は幹事以外を単位に切り捨てて、合計との差を幹事の金額にします。比率は0.1刻みで扱い、金額の計算は円単位の整数で行うため、小数の誤差で1円ずれることはありません。</p><p>立て替え精算では、立て替えの合計を人数で割った金額を各自の負担額とし、割り切れない数円は名簿の上の人から1円ずつ多く負担します。立て替え額から負担額を引いた差額のうち、払う額が一番大きい人から受け取る額が一番大きい人へ順に送金を割り当てるため、送金は最大でも「人数−1」回に収まります。</p></div>
+<h3>よくある質問</h3><details><summary>端数の単位はどれを選べばいいですか？</summary><p>現金で集めるなら100円単位がよく使われます。お釣りを用意したくないときは500円や1000円単位にします。単位を大きくするほど、「多めに集める」では余りが、「幹事が端数を払う」では幹事の負担が大きくなるので、結果の金額を見て決めてください。</p></details><details><summary>幹事の負担を減らしたい場合は？</summary><p>「多めに集める」を選ぶと幹事も他の人と同じ金額になり、余りが出ます。単位を小さくする（10円単位など）と、幹事が払う差額も小さくなります。</p></details><details><summary>比率はどう決めればいいですか？</summary><p>決まりはありません。「上司は一般の1.5倍」「学生は半額」のように参加者が納得しやすい比率を使ってください。お酒を飲まない人を0.7にするなどの使い方もできます。</p></details><details><summary>立て替え精算で、人によって負担額を変えられますか？</summary><p>現在は全員が均等に負担する前提です。比率を変えたい場合は、割り勘モードで各自の負担額を出してから、立て替えた人との差額で精算してください。</p></details><details><summary>送金の回数は必ず最少になりますか？</summary><p>多くの場合少ない回数になりますが、組み合わせによっては、もっと少ない回数の払い方が存在することもあります。どの場合も送金は「人数−1」回以内です。</p></details><details><summary>コピーできない場合は？</summary><p>ブラウザの権限などでコピーに失敗することがあります。結果の文字を選択して手動でコピーしてください。</p></details><details><summary>金額や名前は保存されますか？</summary><p>このツールでは保存しません。ページを再読み込みすると消えます。サイトの広告などについては<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p></details></section>
+<aside class="tool-guide" aria-label="関連記事・関連ツール"><h2>関連記事・関連ツール</h2><p><a href="/articles/event-prep-guide">イベントの係決め・班分けを進める手順 →</a></p><p><a href="/tools/team-split">人数差なく班に分けるならチーム分け →</a></p><p><a href="/tools/seat-order">発表順や席を決めるなら順番決め・席替え →</a></p><p><a href="/tools/any-counter">人数や票を数えるならなんでもカウンター →</a></p></aside>
+<noscript><p>このツールを使うにはJavaScriptを有効にしてください。</p></noscript></main>
+<div id="common-footer"><nav class="fallback-footer"><a href="/articles/">読み物</a><a href="/about">このサイトについて</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav></div>
+<script src="../common/site-data.js"></script><script src="../common/site-manager.js"></script><script src="warikan-core.js"></script><script src="warikan.js"></script>
+</body></html>
